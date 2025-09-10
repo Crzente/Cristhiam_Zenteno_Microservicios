@@ -1,0 +1,10 @@
+bo\edu\ucb\microservices\sales\client\AccountingClient.class
+bo\edu\ucb\microservices\sales\dto\SaleDto.class
+bo\edu\ucb\microservices\sales\entity\Sale.class
+bo\edu\ucb\microservices\sales\dto\JournalDto.class
+bo\edu\ucb\microservices\sales\client\WarehouseClient.class
+bo\edu\ucb\microservices\sales\dto\ProductDto.class
+bo\edu\ucb\microservices\sales\controller\SaleController.class
+bo\edu\ucb\microservices\sales\repository\SaleRepository.class
+bo\edu\ucb\microservices\sales\service\SaleService.class
+bo\edu\ucb\microservices\SalesServiceApplication.class

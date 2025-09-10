@@ -1,0 +1,8 @@
+bo\edu\ucb\microservices\accounting\service\JournalService.class
+bo\edu\ucb\microservices\accounting\entity\Journal.class
+bo\edu\ucb\microservices\accounting\entity\Journal$Status.class
+bo\edu\ucb\microservices\accounting\dto\JournalDto.class
+bo\edu\ucb\microservices\AccountingServiceApplication.class
+bo\edu\ucb\microservices\accounting\controller\JournalController.class
+bo\edu\ucb\microservices\accounting\repository\JournalRepository.class
+bo\edu\ucb\microservices\accounting\entity\Journal$BalanceType.class

@@ -1,0 +1,7 @@
+bo\edu\ucb\microservices\warehouse\entity\Product$ProductStatus.class
+bo\edu\ucb\microservices\warehouse\entity\Product.class
+bo\edu\ucb\microservices\WarehouseServiceApplication.class
+bo\edu\ucb\microservices\warehouse\repository\ProductRepository.class
+bo\edu\ucb\microservices\warehouse\dto\ProductDto.class
+bo\edu\ucb\microservices\warehouse\service\ProductService.class
+bo\edu\ucb\microservices\warehouse\controller\ProductController.class

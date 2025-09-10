@@ -1,0 +1,121 @@
+-- Script de inicialización para MySQL Warehouse
+USE warehouse;
+
+-- Crear tabla product con información de stock
+CREATE TABLE IF NOT EXISTS product (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    category VARCHAR(100),
+    price DECIMAL(10,2) NOT NULL,
+    cost DECIMAL(10,2),
+    sku VARCHAR(50) UNIQUE,
+    stock_quantity INT NOT NULL DEFAULT 0,
+    min_stock_level INT DEFAULT 0,
+    max_stock_level INT DEFAULT 1000,
+    supplier VARCHAR(255),
+    brand VARCHAR(100),
+    weight DECIMAL(8,2),
+    dimensions VARCHAR(50),
+    status ENUM('active', 'inactive', 'discontinued') DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Insertar datos de ejemplo
+INSERT INTO product (
+    name, 
+    description, 
+    category, 
+    price, 
+    cost, 
+    sku, 
+    stock_quantity, 
+    min_stock_level, 
+    max_stock_level, 
+    supplier, 
+    brand, 
+    weight, 
+    dimensions, 
+    status
+) VALUES 
+(
+    'Laptop Dell Inspiron 15', 
+    'Laptop con procesador Intel i5, 8GB RAM, 256GB SSD', 
+    'Electrónicos', 
+    899.99, 
+    650.00, 
+    'DELL-INS15-001', 
+    25, 
+    5, 
+    100, 
+    'Dell Technologies', 
+    'Dell', 
+    2.10, 
+    '35.8 x 24.2 x 2.0 cm', 
+    'active'
+),
+(
+    'Smartphone Samsung Galaxy A54', 
+    'Smartphone con pantalla 6.4", 128GB almacenamiento, cámara 50MP', 
+    'Electrónicos', 
+    449.99, 
+    320.00, 
+    'SAM-GAL-A54-128', 
+    45, 
+    10, 
+    200, 
+    'Samsung Electronics', 
+    'Samsung', 
+    0.20, 
+    '15.8 x 7.7 x 0.8 cm', 
+    'active'
+),
+(
+    'Cafetera Nespresso Vertuo', 
+    'Cafetera de cápsulas con tecnología Centrifusion', 
+    'Electrodomésticos', 
+    199.99, 
+    120.00, 
+    'NES-VERT-BLK', 
+    12, 
+    3, 
+    50, 
+    'Nespresso', 
+    'Nespresso', 
+    4.20, 
+    '31.7 x 25.4 x 30.5 cm', 
+    'active'
+),
+(
+    'Mesa de Oficina Ergonómica', 
+    'Mesa ajustable en altura con superficie de roble', 
+    'Muebles', 
+    299.99, 
+    180.00, 
+    'DESK-ERG-OAK-120', 
+    8, 
+    2, 
+    30, 
+    'Oficina Plus', 
+    'ErgoDesk', 
+    25.50, 
+    '120 x 80 x 75 cm', 
+    'active'
+),
+(
+    'Auriculares Sony WH-1000XM5', 
+    'Auriculares inalámbricos con cancelación de ruido', 
+    'Electrónicos', 
+    349.99, 
+    250.00, 
+    'SONY-WH1000XM5', 
+    18, 
+    5, 
+    80, 
+    'Sony Corporation', 
+    'Sony', 
+    0.25, 
+    '19.4 x 17.2 x 8.2 cm', 
+    'active'
+);

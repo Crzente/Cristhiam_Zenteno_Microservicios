@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # MySQL para Warehouse
+  mysql-warehouse:
+    image: mysql:9
+    container_name: mysql-warehouse
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: warehouse
+    ports:
+      - "13306:3306"
+    volumes:
+      - mysql_warehouse_data:/var/lib/mysql
+      - ./scripts/init-warehouse.sql:/docker-entrypoint-initdb.d/init-warehouse.sql
+    networks:
+      - microservices-network
+
+  # PostgreSQL para Sales y Accounting
+  postgres-db:
+    image: postgres:15
+    container_name: postgres-db
+    environment:
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: postgres
+    ports:
+      - "15432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-postgres.sql:/docker-entrypoint-initdb.d/init-postgres.sql
+    networks:
+      - microservices-network
+
+volumes:
+  mysql_warehouse_data:
+  postgres_data:
+
+networks:
+  microservices-network:
+    driver: bridge
